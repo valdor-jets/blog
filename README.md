@@ -1,6 +1,6 @@
-# blog.valdorjets.com
+# blog.elorvo.com
 
-Valdor Jets guides and waitlist, hosted on GitHub Pages.
+Elorvo guides and waitlist, hosted on GitHub Pages.
 
 - **Articles** are committed automatically by [content-engine](https://github.com/valdor-jets/content-engine) as `<slug>/index.html`, `hero.jpg` and `meta.json`.
 - **Every push** rebuilds the site (`build.py`): home page with article cards, `/waitlist/`, `feed.xml`, `sitemap.xml`.
