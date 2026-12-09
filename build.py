@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds blog.valdorjets.com into _site/ (no dependencies).
+"""Builds blog.elorvo.com into _site/ (no dependencies).
 
 Articles live in <slug>/ folders (index.html, hero.jpg, meta.json), committed
-by the Valdor content engine. This script adds the home page, the waitlist
+by the Elorvo content engine. This script adds the home page, the waitlist
 page, the 404 page, feed.xml and sitemap.xml around them.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
-BASE = "https://blog.valdorjets.com"
+BASE = "https://blog.elorvo.com"
 SKIP = {"_site", "assets", "templates", "waitlist", ".github", ".git"}
 
 
@@ -72,13 +72,13 @@ def feed(items: list[dict]) -> str:
                        f"<guid>{url}</guid><pubDate>{pub}</pubDate>"
                        f"<description>{html.escape(m.get('description', ''))}</description></item>")
     return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
-            f"<title>Valdor Jets Guides</title><link>{BASE}/</link>"
+            f"<title>Elorvo Guides</title><link>{BASE}/</link>"
             "<description>Guides to private charter and empty-leg flights.</description>"
             + "".join(entries) + "</channel></rss>")
 
 
 def sitemap(items: list[dict]) -> str:
-    urls = [f"{BASE}/", f"{BASE}/waitlist/"] + [f"{BASE}/{m['slug']}/" for m in items]
+    urls = [f"{BASE}/"] + [f"{BASE}/{m['slug']}/" for m in items]
     return ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
 
@@ -99,7 +99,7 @@ def main() -> None:
     listing = ("".join(card(m) for m in items) if items else "")
     empty = "" if items else (
         '<div class="empty">Our first guides publish this week: how empty-leg flights work, '
-        "what to know before you book a charter, and more. Join the waitlist and we'll send them to you.</div>")
+        "what to know before you book a charter, and more. Follow along at elorvo.com.</div>")
     (OUT / "index.html").write_text(page("home.html", cards=listing, empty=empty))
     (OUT / "waitlist").mkdir()
     (OUT / "waitlist" / "index.html").write_text(page("waitlist.html"))
